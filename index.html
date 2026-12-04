@@ -490,6 +490,29 @@ dialog{border-radius:6px;box-shadow:0 20px 50px rgba(36,30,27,.25)}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.hero-photos{display:none}}
 @media(max-width:620px){.hero h1{font-size:2.2rem}}
 @media(prefers-color-scheme:dark){nav a[aria-current=page]{box-shadow:none}.logo .portrait{border-color:#3A332D}}
+/* Version 2.2.0 : demandes du site (Leads) */
+nav a .badge-n{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--laiton);color:#fff;font:700 .72rem/20px var(--sans);text-align:center}
+nav a .badge-n[hidden]{display:none}
+@media(max-width:780px){nav ul li{flex:1 1 0;min-width:0}nav a{position:relative;padding:6px 0;font-size:.62rem;letter-spacing:-.01em;overflow:hidden}nav a>span,nav a{white-space:nowrap}nav a .badge-n{position:absolute;top:0;right:calc(50% - 22px);margin:0;min-width:17px;height:17px;line-height:17px;font-size:.64rem;padding:0 4px}}
+.leads-accueil{display:flex;align-items:center;gap:16px;margin:0 0 22px;padding:16px 20px;border:1px solid var(--laiton);background:var(--laiton-clair);border-radius:var(--r);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.leads-accueil:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(168,115,47,.15)}
+.leads-accueil small{display:block;color:var(--doux);margin-top:2px}
+.la-pastille{flex:none;width:38px;height:38px;border-radius:50%;background:var(--laiton);color:#fff;display:grid;place-items:center;font:600 1.05rem var(--serif)}
+.la-fleche{margin-left:auto;font-size:1.2rem;color:var(--laiton);transition:transform .2s}
+.leads-accueil:hover .la-fleche{transform:translateX(4px)}
+.leads{list-style:none;padding:0;display:grid;gap:16px}
+.lead{background:var(--surface);border:1px solid var(--trait);border-radius:var(--r);padding:20px 22px;display:grid;gap:14px}
+.lead-nouveau{border-left:3px solid var(--laiton)}
+.lead-tete{display:flex;gap:14px;align-items:center}
+.lead-tete .infos{flex:1;min-width:0}.lead-tete small{display:block;color:var(--doux)}
+.lead-tete .avatar{background:var(--laiton-clair);color:var(--laiton)}
+.lead-def{font-size:.94rem}
+.lead-def:empty{display:none}
+.lead-msg{white-space:pre-wrap;background:var(--fond);border-radius:4px;padding:14px 16px;font-family:var(--serif);font-size:1.02rem;line-height:1.6}
+.lead-liens{font-size:.92rem;color:var(--doux)}
+.lead .actions{gap:8px}
+.lead-archive{opacity:.8}
+@media(max-width:620px){.lead{padding:16px}.lead .actions .btn{flex:1 1 auto;text-align:center}}
 </style>
 </head>
 <body>
@@ -498,7 +521,7 @@ dialog{border-radius:6px;box-shadow:0 20px 50px rgba(36,30,27,.25)}
   <div class="logo"><img class="portrait" id="portrait" alt="Maëlys Lainé" width="58" height="58"><div><span class="signature">Maëlys Lainé</span><small>Photographe · Reims</small></div></div>
   <ul id="menu"></ul>
   <a id="nuage" class="nuage" href="#parametres/sauvegarde" hidden><span class="pastille" aria-hidden="true"></span><span class="nuage-l">Synchronisation…</span></a>
-  <div class="nav-pied"><i>Atelier</i> — version <span id="version-app">2.1.0</span></div>
+  <div class="nav-pied"><i>Atelier</i> — version <span id="version-app">2.2.0</span></div>
 </nav>
 <main id="vue" tabindex="-1"></main>
 
@@ -536,6 +559,7 @@ const TEINTES_CAL = { evenement: "#A8732F", rdv: "#6E7350", tache: "#5E6870", re
 /* ---------- 2. Petits utilitaires ---------- */
 const ICONES = {
   accueil: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  leads: '<path d="M3.5 13.5l2.6-7.2A2 2 0 0 1 8 5h8a2 2 0 0 1 1.9 1.3l2.6 7.2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5"/>',
   contacts: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/>',
   dossiers: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   taches: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',
@@ -565,7 +589,7 @@ const nouvelId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID(
    message général invite à télécharger une sauvegarde. Rien n’est jamais réinitialisé automatiquement. */
 const CLE_META_MODIF = "atelier.meta.derniereModification", CLE_META_SAUVEGARDE = "atelier.meta.derniereSauvegarde";
 const estQuota = e => !!e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
-const VERSION_APP = "2.1.0";  // numéro de version affiché (voir CHANGELOG.md)
+const VERSION_APP = "2.2.0";  // numéro de version affiché (voir CHANGELOG.md)
 let nuagePlanifier = () => {};  // remplacé par la synchronisation en ligne quand elle est active
 const Disque = {
   plein: false,
@@ -2440,6 +2464,7 @@ const Nuage = {
   async deconnecter(silencieux) {
     if (this.session) { try { await this.requete("/auth/v1/logout", { method: "POST" }); } catch (e) { /* la session locale est oubliée quand même */ } }
     this.oublierSession(); clearTimeout(this.minuteur);
+    Leads.liste = []; Leads.etat = "session"; Leads.majBadge();
     this.etat = "session"; this.statut();
     if (!silencieux) { Journal.noter("donnees", "donnees", "Déconnexion de la synchronisation en ligne"); this.afficherConnexion(); }
   },
@@ -2604,6 +2629,7 @@ const Nuage = {
       $("#connexion").remove(); document.body.classList.remove("verrou");
       toast("Connexion réussie : vos données vont se synchroniser.");
       this.synchroniser(true);
+      Leads.charger();
     } catch (e) {
       m.textContent = e.membre ? "Ce compte n’est pas autorisé à accéder aux données de l’Atelier."
         : e.reseau ? "Impossible de joindre le serveur : vérifiez votre connexion internet."
@@ -3374,6 +3400,193 @@ const Stats = {
 };
 const euroCourt = n => n >= 10000 ? Math.round(n / 1000).toLocaleString("fr-FR") + " k€" : n >= 1000 ? (Math.round(n / 100) / 10).toLocaleString("fr-FR") + " k€" : Math.round(n).toLocaleString("fr-FR") + " €";
 
+/* ---------- 2p. Leads : demandes reçues depuis le formulaire du site ----------
+   Le site dépose chaque demande dans la table Supabase « atelier_leads » (il peut seulement ajouter, jamais lire).
+   Ici, une fois connectée, Maëlys les lit, crée en un clic le contact (et l’événement) correspondant, puis la demande
+   passe en « Traitée ». Les demandes restent sur le serveur : elles ne sont pas copiées dans les données du navigateur.
+   Rien n’est créé automatiquement : chaque demande est convertie seulement quand on clique. */
+const STATUTS_LEAD = { nouveau: { l: "Nouvelle", g: "b" }, traite: { l: "Traitée", g: "c" }, archive: { l: "Archivée", g: "d" } };
+const PRESTA_SITE = { famille: "famille", grossesse: "grossesse", naissance: "naissance", mariage: "mariage", portrait: "portrait", bapteme: "evenement" };
+const Leads = {
+  liste: [], etat: "attente", message: "", vue: "nouveau", occupe: false, dernier: 0, empreinte: "", minuteur: null,
+  dispo() { return Nuage.actif && !!Nuage.session; },
+  nouveaux() { return this.liste.filter(l => l.statut === "nouveau"); },
+  get(id) { return this.liste.find(l => l.id === id); },
+  demarrer() {
+    if (!Nuage.actif) return;
+    setTimeout(() => this.charger(), 1500);
+    setInterval(() => { if (document.visibilityState !== "hidden") this.charger(); }, 60000);
+    window.addEventListener("focus", () => { if (Date.now() - this.dernier > 15000) this.charger(); });
+  },
+  async charger(manuel) {
+    if (!this.dispo()) { this.etat = Nuage.actif ? "session" : "local"; this.majBadge(); return; }
+    if (this.chargement) return this.chargement;
+    this.chargement = (async () => {
+      try {
+        const r = await Nuage.requete("/rest/v1/atelier_leads?select=*&order=cree_le.desc&limit=500");
+        this.liste = Array.isArray(r) ? r : []; this.etat = "ok"; this.message = "";
+      } catch (e) {
+        this.etat = e.session ? "session" : e.reseau ? "horsligne" : (e.statut === 404 || e.code === "42P01" || e.code === "PGRST205") ? "table" : "erreur";
+        this.message = e.message || "";
+      } finally { this.dernier = Date.now(); this.chargement = null; }
+      this.majBadge();
+      const emp = this.etat + JSON.stringify(this.liste);
+      const ici = location.hash.startsWith("#leads") || location.hash === "#accueil" || !location.hash;
+      if ((emp !== this.empreinte || manuel) && ici && !Nuage.saisieEnCours()) App.afficher(true);
+      this.empreinte = emp;
+      if (manuel) toast(this.etat === "ok" ? "Demandes à jour." : "Les demandes n’ont pas pu être actualisées.", this.etat === "ok" ? "" : "err");
+    })();
+    return this.chargement;
+  },
+  majBadge() {
+    const b = $("#badge-leads"); if (!b) return;
+    const n = this.nouveaux().length;
+    b.textContent = n > 9 ? "9+" : String(n); b.hidden = !n;
+    b.title = `${n} nouvelle${n > 1 ? "s" : ""} demande${n > 1 ? "s" : ""}`;
+  },
+  async modifier(id, champs) {
+    const r = await Nuage.requete(`/rest/v1/atelier_leads?id=eq.${encodeURIComponent(id)}`,
+      { method: "PATCH", headers: { Prefer: "return=representation" }, body: { ...champs, modifie_le: new Date().toISOString() } });
+    if (!Array.isArray(r) || !r.length) throw new Error("demande introuvable");
+    const i = this.liste.findIndex(l => l.id === id); if (i >= 0) this.liste[i] = r[0];
+    this.majBadge(); return r[0];
+  },
+  /* --- Conversion en contact (et événement) --- */
+  existant(l) { const e = norm(l.email).trim(); return e ? Stockage.contacts.find(c => norm(c.email).trim() === e) : null; },
+  prestation(l) {
+    const k = norm(l.prestation).replace(/[^a-z]/g, "");
+    return PRESTA_SITE[Object.keys(PRESTA_SITE).find(p => k.startsWith(p))] || "autre";
+  },
+  libellePresta(l) { return l.prestation ? (/^autre/i.test(l.prestation) ? "Conseil" : l.prestation) : "Demande"; },
+  quand(iso) { return new Date(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) + " à " + new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); },
+  notes(l) {
+    return [`Demande reçue depuis le site le ${this.quand(l.cree_le)}.`,
+      l.prestation ? `Prestation : ${l.prestation}` : "", l.periode ? `Date ou période : ${l.periode}` : "", l.lieu ? `Lieu : ${l.lieu}` : "",
+      l.questionnaire ? `Questionnaire : ${l.questionnaire}` : "", "", l.message].filter((x, i) => x || i === 5).join("\n").trim();
+  },
+  /* Liens gardés en mémoire si la demande n’a pas pu être marquée « traitée » : un nouveau clic ne recrée rien */
+  faits: {},
+  async convertir(id, avecEvenement) {
+    const l = this.get(id); if (!l || this.occupe) return;
+    if (Stockage.etat !== "ok" || (avecEvenement && StockageDossiers.etat !== "ok")) { toast("Conversion impossible : les données de ce navigateur ne sont pas disponibles (voir le message en haut de page).", "err"); return; }
+    this.occupe = true; App.afficher(true);
+    const f = this.faits[id] || (this.faits[id] = {});
+    try {
+      let c = f.contactId ? Stockage.get(f.contactId) : this.existant(l), cree = false;
+      if (!c) {
+        const mots = String(l.nom).trim().split(/\s+/);
+        const r = Stockage.creer({ prenom: mots[0] || "", nom: mots.slice(1).join(" "), entreprise: "", email: l.email || "", telephone: l.telephone || "", adresse: "", codePostal: "", ville: "",
+          type: "particulier", origine: "site", notes: this.notes(l) });
+        c = r.c; cree = true;
+        Journal.noter("creation", "contact", `Contact créé depuis une demande du site : ${nomComplet(c)}`, { ref: c.id, details: [l.prestation, c.email, c.telephone].filter(Boolean).join(" · ") });
+      }
+      f.contactId = c.id;
+      let d = f.evenementId ? StockageDossiers.get(f.evenementId) : null;
+      if (avecEvenement && !d) {
+        const type = this.prestation(l);
+        const r = StockageDossiers.creer({ titre: `${type === "autre" ? this.libellePresta(l) : PRESTATIONS[type]} · ${nomComplet(c)}`, contactId: c.id, type, statut: "nouvelle",
+          datePrestation: "", montant: null, acompte: null, acompteVerse: false, notes: this.notes(l) });
+        d = r.d; f.evenementId = d.id;
+        Journal.noter("creation", "evenement", `Événement créé depuis une demande du site : ${d.titre}`, { ref: d.id, details: `${nomComplet(c)} · ${PRESTATIONS[type]} · ${STATUTS.nouvelle.l}` });
+        f.auto = Automatisations.declencher("statut", "nouvelle", d);
+      }
+      let marque = true;
+      try { await this.modifier(id, { statut: "traite", contact_id: c.id, evenement_id: d ? d.id : null, traite_le: new Date().toISOString() }); delete this.faits[id]; }
+      catch (e) { marque = false; }
+      const quoi = d ? (cree ? "Contact et événement créés." : `Événement créé pour ${nomComplet(c)} (contact déjà existant).`) : (cree ? "Contact créé." : `Contact déjà existant : ${nomComplet(c)}.`);
+      toast(quoi + Automatisations.message(f.auto || 0) + (marque ? "" : " La demande n’a pas pu être marquée comme traitée : réessayez plus tard."), marque ? "" : "err");
+      this.occupe = false;
+      location.hash = d ? "#dossiers/" + d.id : "#contacts/" + c.id;
+    } catch (e) { this.occupe = false; toast("La conversion n’a pas abouti : " + (e.message || "erreur inconnue") + ".", "err"); App.afficher(true); }
+  },
+  async changerStatut(id, statut) {
+    const l = this.get(id); if (!l || this.occupe) return;
+    this.occupe = true;
+    try { await this.modifier(id, { statut, ...(statut === "nouveau" ? { traite_le: null } : {}) }); toast(`Demande de ${l.nom} : ${STATUTS_LEAD[statut].l.toLowerCase()}.`); }
+    catch (e) { toast("Modification impossible : " + (e.reseau ? "pas de connexion." : e.message), "err"); }
+    this.occupe = false; App.afficher(true);
+  },
+  async supprimer(id) {
+    const l = this.get(id); if (!l) return;
+    if (!await confirmer("Supprimer cette demande ?", `La demande de <b>${echapper(l.nom)}</b> sera définitivement supprimée du serveur. Les contacts et événements déjà créés à partir d’elle ne sont pas touchés.`, "Supprimer")) return;
+    try {
+      await Nuage.requete(`/rest/v1/atelier_leads?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+      this.liste = this.liste.filter(x => x.id !== id); this.majBadge();
+      Journal.noter("suppression", "donnees", `Demande du site supprimée : ${l.nom}`);
+      toast("Demande supprimée.");
+    } catch (e) { toast("Suppression impossible : " + (e.reseau ? "pas de connexion." : e.message), "err"); }
+    App.afficher(true);
+  },
+  action(act, b) {
+    const id = b.dataset.id;
+    if (act === "lead-actualiser") this.charger(true);
+    else if (act === "lead-convertir") this.convertir(id, true);
+    else if (act === "lead-contact") this.convertir(id, false);
+    else if (act === "lead-archiver") this.changerStatut(id, "archive");
+    else if (act === "lead-nouveau") this.changerStatut(id, "nouveau");
+    else if (act === "lead-supprimer") this.supprimer(id);
+    else if (act === "lead-connexion") Nuage.afficherConnexion();
+  },
+
+  /* --- Affichage --- */
+  bandeauAccueil() {
+    const n = this.nouveaux().length; if (!n) return "";
+    const l = this.nouveaux()[0];
+    return `<a class="leads-accueil" href="#leads"><span class="la-pastille" aria-hidden="true">${n}</span>
+      <span><b>${n} nouvelle${n > 1 ? "s" : ""} demande${n > 1 ? "s" : ""} reçue${n > 1 ? "s" : ""} depuis le site</b>
+      <small>La plus récente : ${echapper(l.nom)}${l.prestation ? " · " + echapper(this.libellePresta(l)) : ""} · ${this.quand(l.cree_le)}</small></span><span class="la-fleche" aria-hidden="true">→</span></a>`;
+  },
+  carte(l) {
+    const c = this.existant(l), lienC = l.contact_id && Stockage.get(l.contact_id), lienD = l.evenement_id && StockageDossiers.get(l.evenement_id);
+    const sujet = encodeURIComponent(`Votre demande${l.prestation && !/^autre/i.test(l.prestation) ? " de séance " + l.prestation.toLowerCase() : ""}`);
+    const ligne = (lib, v) => v ? `<dt>${lib}</dt><dd>${v}</dd>` : "";
+    const off = this.occupe ? " disabled" : "";
+    const actions = l.statut === "nouveau"
+      ? `<button class="btn" data-action="lead-convertir" data-id="${l.id}"${off}>${c ? `Créer l’événement pour ${echapper(nomComplet(c))}` : "Créer le contact et l’événement"}</button>
+         ${c ? "" : `<button class="btn sec" data-action="lead-contact" data-id="${l.id}"${off}>Contact seul</button>`}
+         <a class="btn sec" href="mailto:${encodeURIComponent(l.email)}?subject=${sujet}">Répondre</a>
+         <button class="btn sec" data-action="lead-archiver" data-id="${l.id}"${off}>Archiver</button>`
+      : `<button class="btn sec petit" data-action="lead-nouveau" data-id="${l.id}"${off}>Remettre en « nouvelle »</button>
+         ${l.statut === "traite" ? `<button class="btn sec petit" data-action="lead-archiver" data-id="${l.id}"${off}>Archiver</button>` : ""}
+         <button class="btn danger sec petit" data-action="lead-supprimer" data-id="${l.id}"${off}>Supprimer</button>`;
+    return `<li class="lead lead-${l.statut}">
+      <div class="lead-tete"><span class="avatar">${echapper(initiales(l.nom) || "?")}</span>
+        <div class="infos"><b>${echapper(l.nom)}</b><small>Reçue le ${this.quand(l.cree_le)}${l.page_origine ? " · depuis la page " + echapper(l.page_origine) : ""}</small></div>
+        <span class="fin">${l.prestation ? `<span class="puce sb">${echapper(this.libellePresta(l))}</span>` : ""}</span></div>
+      <dl class="def lead-def">
+        ${ligne("E-mail", `<a href="mailto:${encodeURIComponent(l.email)}">${echapper(l.email)}</a>`)}
+        ${ligne("Téléphone", l.telephone ? `<a href="tel:${echapper(l.telephone.replace(/[^\d+]/g, ""))}">${echapper(l.telephone)}</a>` : "")}
+        ${ligne("Date ou période", l.periode ? echapper(l.periode) : "")}
+        ${ligne("Lieu", l.lieu ? echapper(l.lieu) : "")}
+        ${ligne("Questionnaire", l.questionnaire ? echapper(l.questionnaire) : "")}
+      </dl>
+      <p class="lead-msg">${echapper(l.message)}</p>
+      ${l.statut === "nouveau" && c ? `<p class="aide">Cette adresse e-mail correspond déjà au contact <a href="#contacts/${c.id}">${echapper(nomComplet(c))}</a> : aucun doublon ne sera créé.</p>` : ""}
+      ${l.statut === "traite" && (lienC || lienD) ? `<p class="lead-liens">Traitée le ${l.traite_le ? dateFr(l.traite_le) : "—"} :
+        ${lienC ? `<a href="#contacts/${lienC.id}">${echapper(nomComplet(lienC))}</a>` : ""}${lienC && lienD ? " · " : ""}${lienD ? `<a href="#dossiers/${lienD.id}">${echapper(lienD.titre)}</a>` : ""}</p>` : ""}
+      <div class="actions">${actions}</div></li>`;
+  },
+  page() {
+    const tete = `<div class="entete"><div><p class="surtitre">Formulaire du site</p><h1>Leads</h1><p>Les demandes envoyées depuis la page Contact du site arrivent ici.</p></div>
+      ${this.dispo() ? `<div class="actions"><button class="btn sec" data-action="lead-actualiser">Actualiser</button></div>` : ""}</div>`;
+    if (!Nuage.actif) return `<div class="page">${tete}<div class="card etat-vide"><h2>Disponible en ligne</h2><p>Les demandes du site sont lisibles quand l’Atelier est ouvert depuis son adresse internet, avec votre compte.</p></div></div>`;
+    if (!this.dispo()) return `<div class="page">${tete}<div class="card etat-vide"><h2>Connectez-vous</h2><p>Connectez-vous pour voir les demandes reçues depuis le site.</p><button class="btn" data-action="lead-connexion">Se connecter</button></div></div>`;
+    if (this.etat === "attente") { this.charger(); return `<div class="page">${tete}<div class="card etat-vide"><p>Chargement des demandes…</p></div></div>`; }
+    if (Date.now() - this.dernier > 20000) setTimeout(() => this.charger(), 0);
+    const alerte = this.etat === "table" ? `<div class="bandeau r" role="alert"><b>La table des demandes n’existe pas encore sur le serveur.</b> Lancez une fois le script « supabase-leads.sql » dans Supabase (SQL Editor), puis cliquez sur Actualiser.</div>`
+      : this.etat === "horsligne" ? `<div class="bandeau" role="status"><b>Pas de connexion.</b> Les demandes affichées sont celles du dernier chargement.</div>`
+      : this.etat === "erreur" ? `<div class="bandeau r" role="alert"><b>Les demandes n’ont pas pu être chargées.</b> ${echapper(this.message)}</div>` : "";
+    const n = k => this.liste.filter(l => l.statut === k).length;
+    const ong = Object.entries({ nouveau: "Nouvelles", traite: "Traitées", archive: "Archivées" })
+      .map(([k, lib]) => `<button type="button" data-leads-vue="${k}" aria-pressed="${this.vue === k}">${lib}<span>${n(k)}</span></button>`).join("");
+    const l = this.liste.filter(x => x.statut === this.vue);
+    const vide = { nouveau: "Aucune nouvelle demande. Dès qu’un visiteur remplit le formulaire du site, sa demande apparaît ici.", traite: "Aucune demande traitée pour l’instant.", archive: "Aucune demande archivée." }[this.vue];
+    return `<div class="page">${tete}${alerte}
+      <div class="onglets" role="group" aria-label="Filtrer les demandes">${ong}</div>
+      ${l.length ? `<ul class="leads">${l.map(x => this.carte(x)).join("")}</ul>` : `<div class="card etat-vide"><h2>Rien ici</h2><p>${vide}</p></div>`}</div>`;
+  }
+};
+
 /* ---------- 3. Vues (une fonction = une page) ---------- */
 const Vues = {
   /* Tableau de bord : tout est recalculé à chaque affichage à partir des données enregistrées (aucune copie, aucun chiffre fixe) */
@@ -3416,6 +3629,7 @@ const Vues = {
         <a class="btn sec" href="#calendrier/rdv/nouveau/${auj}"><span aria-hidden="true">+</span> Rendez-vous</a></div></div>
         <div class="hero-photos" aria-hidden="true"><img src="${PHOTOS["baignade-soleil"]}" alt=""><img src="${PHOTOS["couple-eau-nb"]}" alt=""><img src="${PHOTOS["vignes-or"]}" alt=""></div></header>
       ${Sauvegarde.rappel() ? `<p class="rappel-accueil">${Sauvegarde.rappel()} <a href="#parametres/sauvegarde">Sauvegarder mes données</a></p>` : ""}
+      ${Leads.bandeauAccueil()}
       <div class="planche"${prevus.length ? ' role="list"' : ""} aria-label="Prochaines séances et rendez-vous">${planche}</div>
       <div class="grille g4 indicateurs">
         <a class="card stat" href="#dossiers"><b>${enCours.length}</b><span>${pl(enCours.length, "événement")} en cours${potentiel ? ` · ${euro(potentiel)} estimés` : ""}</span></a>
@@ -3482,6 +3696,8 @@ const Vues = {
       }).join("")}</ul>` : `<p class="vide">Aucune opération enregistrée. Notez vos échanges depuis la fiche d’un événement (bouton « Ajouter une opération »).</p>`}</section>`;
   },
 
+  leads: () => Leads.page(),
+
   contacts: (a, b) => Contacts.route(a, b),
 
   dossiers: (a, b) => Dossiers.route(a, b),
@@ -3505,8 +3721,9 @@ const Vues = {
 /* ---------- 4. Navigation (routage par ancre #) ---------- */
 const ROUTES = [
   { id: "accueil", libelle: "Tableau de bord", court: "Accueil" },
+  { id: "leads", libelle: "Leads" },
   { id: "contacts", libelle: "Contacts" },
-  { id: "dossiers", libelle: "Événements" },  // l’identifiant « dossiers » est conservé (liens et données existants)
+  { id: "dossiers", libelle: "Événements", court: "Séances" },  // l’identifiant « dossiers » est conservé (liens et données existants)
   { id: "taches", libelle: "Tâches" },
   { id: "calendrier", libelle: "Calendrier", court: "Agenda" },
   { id: "statistiques", libelle: "Statistiques", court: "Stats" },
@@ -3516,7 +3733,7 @@ const ROUTES = [
 const App = {
   init() {
     $("#menu").innerHTML = ROUTES.map(r => `
-      <li><a href="#${r.id}" data-r="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[r.id]}</svg>${r.court ? `<span class="lib">${r.libelle}</span><span class="lib-court">${r.court}</span>` : r.libelle}</a></li>`).join("");
+      <li><a href="#${r.id}" data-r="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[r.id]}</svg>${r.court ? `<span class="lib">${r.libelle}</span><span class="lib-court">${r.court}</span>` : r.libelle}${r.id === "leads" ? '<span class="badge-n" id="badge-leads" hidden></span>' : ""}</a></li>`).join("");
     if (!location.hash) history.replaceState(null, "", "#accueil");
     let tRedim; window.addEventListener("resize", () => { clearTimeout(tRedim); tRedim = setTimeout(() => { if (location.hash.startsWith("#statistiques")) Stats.dessiner(); }, 150); });
     $("#portrait").src = PHOTOS.profil;
@@ -3542,6 +3759,7 @@ const App = {
     dlgOp.addEventListener("input", e => { if (e.target.name) Operations.erreur(e.target.name, ""); });
     this.afficher();
     Nuage.demarrer();
+    Leads.demarrer();
   },
   /* Un seul jeu d’écouteurs sur la zone principale (délégation d’événements) */
   lier() {
@@ -3599,10 +3817,12 @@ const App = {
       const nr = e.target.closest("[data-nouveau-rdv]"); if (nr) { location.hash = "#calendrier/rdv/nouveau/" + nr.dataset.nouveauRdv; return; }
       const sr = e.target.closest("[data-supprimer-rdv]"); if (sr) { Rdv.supprimer(sr.dataset.supprimerRdv); return; }
       const jr = e.target.closest("[data-jour]"); if (jr && !e.target.closest("a, button")) { Cal.clicJour(jr); return; }
+      const lv = e.target.closest("[data-leads-vue]"); if (lv) { Leads.vue = lv.dataset.leadsVue; this.afficher(true); return; }
       const vt = e.target.closest("[data-vue-t]"); if (vt) { FiltresT.vue = vt.dataset.vueT; this.afficher(true); return; }
       const sm = e.target.closest("details.faites > summary"); if (sm) Taches.detailsOuvert = !sm.parentNode.open;
       const b = e.target.closest("[data-action]"); if (!b) return;
       const act = b.dataset.action;
+      if (act.startsWith("lead-")) { Leads.action(act, b); return; }
       if (act === "changer-contact" || act === "retirer-contact") Selecteur.vider();
       else if (act === "creer-contact-evenement") Selecteur.creerContact(b);
       else if (act === "ajouter-op") Operations.ouvrir(b.dataset.dos);
