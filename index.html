@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Atelier">
@@ -490,6 +491,64 @@ dialog{border-radius:6px;box-shadow:0 20px 50px rgba(36,30,27,.25)}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.hero-photos{display:none}}
 @media(max-width:620px){.hero h1{font-size:2.2rem}}
 @media(prefers-color-scheme:dark){nav a[aria-current=page]{box-shadow:none}.logo .portrait{border-color:#3A332D}}
+/* Version 2.3.0 : notifications et menu mobile simplifié */
+.cloche{position:fixed;top:16px;right:22px;z-index:25;width:44px;height:44px;border-radius:50%;border:1px solid var(--trait);background:var(--surface);color:var(--encre);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(43,36,32,.08)}
+.cloche[hidden]{display:none}
+.cloche svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cloche:hover{border-color:var(--laiton)}.cloche:focus-visible{outline:2px solid var(--laiton);outline-offset:2px}
+.cloche.a-lire svg{stroke:var(--laiton)}
+.badge-c{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--rose,#B5523B);color:#fff;font:700 .7rem/19px var(--sans);text-align:center;border:2px solid var(--fond)}
+.badge-c[hidden]{display:none}
+.panneau-notifs{position:fixed;top:68px;right:22px;z-index:26;width:min(400px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 90px));overflow:auto;background:var(--surface);border:1px solid var(--trait);border-radius:12px;box-shadow:0 12px 40px rgba(43,36,32,.16)}
+.panneau-notifs[hidden]{display:none}
+.pn-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--trait)}
+.pn-tete h2{font-size:1.15rem;margin:0}
+.lien-btn{background:none;border:0;color:var(--laiton);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.pn-liste{list-style:none;margin:0;padding:6px}
+.pn-item{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font:inherit;color:var(--doux);cursor:pointer}
+.pn-item:hover{background:var(--fond)}
+.pn-item.non-lue{color:var(--encre);background:color-mix(in srgb,var(--laiton) 8%,transparent)}
+.pn-item b{display:block;font-weight:500;color:inherit}.pn-item.non-lue b{font-weight:700}
+.pn-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.pn-txt small{color:var(--doux);font-size:.78rem}.pn-nl{color:var(--laiton);font-weight:600}
+.pn-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fond)}
+.pn-ic svg{width:18px;height:18px;fill:none;stroke:var(--doux);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pn-ic.t-lead svg,.pn-ic.t-echeance svg{stroke:var(--laiton)}
+.pn-vide{padding:22px 18px;color:var(--doux);font-size:.92rem}
+.pn-push{border-top:1px solid var(--trait);padding:14px 18px 16px;font-size:.86rem;color:var(--doux);background:var(--fond)}
+.pn-push:empty{display:none}
+.pn-push b{display:block;color:var(--encre);margin-bottom:2px}
+.pn-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cloche-regle{padding-left:9px;padding-right:9px;display:inline-flex;align-items:center}
+.cloche-regle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cloche-regle.on{background:var(--laiton);border-color:var(--laiton);color:#fff}
+.cloche-regle.on svg{fill:currentColor}
+.li-plus{display:none}
+.feuille-plus[hidden]{display:none}
+@media(max-width:780px){
+  .cloche{top:8px;right:10px;width:40px;height:40px}
+  .panneau-notifs{top:56px;right:8px;left:8px;width:auto;max-height:calc(100vh - 140px)}
+  .nuage{right:58px!important;top:12px!important}
+  nav ul li.hors-mobile{display:none}
+  .li-plus{display:block;flex:1 1 0;min-width:0}
+  #btn-plus{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:4px;color:var(--doux);font:500 .62rem var(--sans);padding:6px 0;cursor:pointer;position:relative}
+  #btn-plus svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+  #btn-plus.actif,#btn-plus[aria-expanded=true]{background:var(--surface);color:var(--encre);box-shadow:0 1px 3px rgba(43,36,32,.08)}
+  #btn-plus.actif svg{stroke:var(--laiton)}
+  #btn-plus .badge-n{position:absolute;top:0;right:calc(50% - 22px);margin:0;min-width:17px;height:17px;line-height:17px;font:700 .66rem/17px var(--sans);padding:0 5px;border-radius:99px;background:var(--laiton);color:#fff;text-align:center}
+  #btn-plus .badge-n[hidden]{display:none}
+  nav a{font-size:.62rem}
+  .feuille-plus{position:fixed;inset:0;z-index:30}
+  .fp-fond{position:absolute;inset:0;background:rgba(43,36,32,.28)}
+  .fp-carte{position:absolute;left:8px;right:8px;bottom:76px;background:var(--surface);border:1px solid var(--trait);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(43,36,32,.2)}
+  .fp-carte ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .fp-carte a{display:flex;align-items:center;gap:14px;padding:14px 14px;border-radius:8px;color:var(--encre);text-decoration:none;font-size:1rem;font-weight:500}
+  .fp-carte a:hover,.fp-carte a[aria-current=page]{background:var(--fond)}
+  .fp-carte a[aria-current=page] svg{stroke:var(--laiton)}
+  .fp-carte svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .fp-carte .badge-n{margin-left:auto;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--laiton);color:#fff;font:700 .75rem/22px var(--sans);text-align:center}
+  .fp-carte .badge-n[hidden]{display:none}
+}
 /* Version 2.2.0 : demandes du site (Leads) */
 nav a .badge-n{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--laiton);color:#fff;font:700 .72rem/20px var(--sans);text-align:center}
 nav a .badge-n[hidden]{display:none}
@@ -521,9 +580,12 @@ nav a .badge-n[hidden]{display:none}
   <div class="logo"><img class="portrait" id="portrait" alt="Maëlys Lainé" width="58" height="58"><div><span class="signature">Maëlys Lainé</span><small>Photographe · Reims</small></div></div>
   <ul id="menu"></ul>
   <a id="nuage" class="nuage" href="#parametres/sauvegarde" hidden><span class="pastille" aria-hidden="true"></span><span class="nuage-l">Synchronisation…</span></a>
-  <div class="nav-pied"><i>Atelier</i> — version <span id="version-app">2.2.0</span></div>
+  <div class="nav-pied"><i>Atelier</i> — version <span id="version-app">2.3.0</span></div>
 </nav>
 <main id="vue" tabindex="-1"></main>
+<button id="cloche" class="cloche" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="panneau-notifs" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="badge-cloche" class="badge-c" hidden></span></button>
+<div id="panneau-notifs" class="panneau-notifs" role="dialog" aria-label="Notifications" hidden></div>
+<div id="feuille-plus" class="feuille-plus" hidden></div>
 
 <dialog id="dlg" aria-labelledby="dlg-titre"></dialog>
 <dialog id="dlg-op" aria-labelledby="dlg-op-titre"></dialog>
@@ -589,7 +651,7 @@ const nouvelId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID(
    message général invite à télécharger une sauvegarde. Rien n’est jamais réinitialisé automatiquement. */
 const CLE_META_MODIF = "atelier.meta.derniereModification", CLE_META_SAUVEGARDE = "atelier.meta.derniereSauvegarde";
 const estQuota = e => !!e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
-const VERSION_APP = "2.2.0";  // numéro de version affiché (voir CHANGELOG.md)
+const VERSION_APP = "2.3.0";  // numéro de version affiché (voir CHANGELOG.md)
 let nuagePlanifier = () => {};  // remplacé par la synchronisation en ligne quand elle est active
 const Disque = {
   plein: false,
@@ -1718,6 +1780,7 @@ const Automatisations = {
       const cr = StockageTaches.creer({ titre: this.titre(r, d), echeance: this.echeance(r, d), statut: "afaire", contactId: Stockage.get(d.contactId) ? d.contactId : "",
         dossierId: d.id, notes: r.note || "", termineLe: "", regleId: r.id });
       Journal.noter("auto", "tache", `Tâche créée automatiquement : ${cr.t.titre}`, { ref: cr.t.id, details: `${d.titre} · ${Reglages.quand(r).replace(/^Quand /, "")}${cr.t.echeance ? " · échéance " + dateSimple(cr.t.echeance) : ""}` });
+      if (r.notifier) Notifs.creer({ type: "automatisation", titre: `Nouvelle tâche : ${cr.t.titre}`, corps: `Créée automatiquement pour « ${d.titre} »${cr.t.echeance ? ", échéance le " + dateSimple(cr.t.echeance) : ""}.`, lien: `#taches/${cr.t.id}`, cle: `auto:${cr.t.id}` });
       n++;
     });
     return n;
@@ -1770,8 +1833,8 @@ const Reglages = {
     const ti = echapper(r.titre);
     return `<li class="regle${r.actif ? "" : " inactive"}">
       <label class="interrupteur" title="${r.actif ? "Désactiver" : "Activer"}"><input type="checkbox" data-regle-actif="${r.id}"${r.actif ? " checked" : ""} aria-label="Automatisation « ${ti} » ${r.actif ? "active" : "inactive"}"><span></span></label>
-      <div class="infos"><small>${this.quand(r)}</small><b>${ti}</b><small>${this.ech(r)}${r.note ? " · avec une note" : ""}</small></div>
-      <div class="actions"><a class="btn sec petit" href="#parametres/${r.id}">Modifier</a><button class="btn danger sec petit" data-action="supprimer-regle" data-id="${r.id}">Supprimer</button></div></li>`;
+      <div class="infos"><small>${this.quand(r)}</small><b>${ti}</b><small>${this.ech(r)}${r.note ? " · avec une note" : ""}${r.notifier ? " · avec notification" : ""}</small></div>
+      <div class="actions"><button type="button" class="btn sec petit cloche-regle${r.notifier ? " on" : ""}" data-action="notif-regle" data-id="${r.id}" aria-pressed="${r.notifier ? "true" : "false"}" aria-label="Notification push pour « ${ti} »" title="${r.notifier ? "Notification activée : cliquez pour la couper" : "Recevoir une notification quand cette automatisation crée une tâche"}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONE_CLOCHE}</svg></button><a class="btn sec petit" href="#parametres/${r.id}">Modifier</a><button class="btn danger sec petit" data-action="supprimer-regle" data-id="${r.id}">Supprimer</button></div></li>`;
   },
   page() {
     const P = Parametres, bloque = P.etat === "corrompu";
@@ -1830,6 +1893,13 @@ const Reglages = {
     Journal.noter("reglage", "regle", `Automatisation ${id ? "modifiée" : "créée"} : ${data.titre}`, { details: `${Reglages.quand(data)} · ${Reglages.ech(data)}${data.actif ? "" : " · inactive"}` });
     retour(okR, id ? "Automatisation modifiée." : "Automatisation créée.", "Réglage modifié." + MSG_NON_SAUVE);
     location.hash = "#parametres";
+  },
+  basculerNotif(id) {
+    const r = Parametres.regle(id); if (!r) return;
+    const on = !r.notifier;
+    Journal.noter("reglage", "regle", `Notification ${on ? "activée" : "coupée"} pour l’automatisation : ${r.titre}`);
+    retour(Parametres.modifierRegle(id, { notifier: on }), on ? "Notification activée : vous serez prévenue quand cette automatisation crée une tâche." + (Nuage.actif && Notifs.pushEtat !== "actif" ? " Pensez à activer les notifications sur votre téléphone (cloche en haut)." : "") : "Notification coupée pour cette automatisation.", "Réglage modifié." + MSG_NON_SAUVE);
+    App.afficher(true);
   },
   basculer(id, actif) {
     if (!Parametres.regle(id)) return;
@@ -3443,6 +3513,7 @@ const Leads = {
     const n = this.nouveaux().length;
     b.textContent = n > 9 ? "9+" : String(n); b.hidden = !n;
     b.title = `${n} nouvelle${n > 1 ? "s" : ""} demande${n > 1 ? "s" : ""}`;
+    ["#badge-leads-plus", "#badge-plus"].forEach(sel => { const x = $(sel); if (x) { x.textContent = b.textContent; x.hidden = !n; x.title = b.title; } });
   },
   async modifier(id, champs) {
     const r = await Nuage.requete(`/rest/v1/atelier_leads?id=eq.${encodeURIComponent(id)}`,
@@ -3719,13 +3790,245 @@ const Vues = {
 };
 
 /* ---------- 4. Navigation (routage par ancre #) ---------- */
+/* ---------- 2q. Notifications : cloche, liste des non lues, notifications push ----------
+   Les notifications sont des lignes de la table Supabase « atelier_notifications », partagées par les comptes autorisés.
+   Elles naissent de trois façons :
+   - côté serveur, à chaque nouvelle demande reçue depuis le site (lead) ;
+   - côté serveur, chaque matin, pour chaque tâche dont l’échéance est passée sans qu’elle soit terminée ;
+   - ici, quand une automatisation dont la cloche est activée crée une tâche.
+   À chaque nouvelle ligne, le serveur envoie une notification push aux appareils abonnés (fonction « notifier »).
+   « Lue » est propre à chaque compte : Maëlys et Robin ont chacun leurs non lues. */
+const VAPID_PUBLIQUE = "BE9wRhxAtPNaL1Odz-A5L4ha5slrNBtvh5iHaL_JhZCBNQ5_drczPANw8-gE2Mp-Xpdu3orLYXDwS-WgxbvdYes";
+const CLE_NOTIFS_ATTENTE = "atelier.notifs.attente";
+const ICONES_NOTIF = {
+  lead: '<path d="M3.5 13.5l2.6-7.2A2 2 0 0 1 8 5h8a2 2 0 0 1 1.9 1.3l2.6 7.2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5"/>',
+  echeance: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  automatisation: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  test: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'
+};
+const ICONE_CLOCHE = '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>';
+const Notifs = {
+  liste: [], etat: "attente", message: "", ouvert: false, pushEtat: "", occupe: false, dernier: 0, chargement: null,
+  dispo() { return Nuage.actif && !!Nuage.session; },
+  uid() {  // identifiant du compte connecté, lu dans le jeton de session
+    try { const p = Nuage.session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(atob(p)).sub || ""; }
+    catch (e) { return ""; }
+  },
+  estLue(n) { return Array.isArray(n.lu_par) && n.lu_par.includes(this.uid()); },
+  nonLues() { return this.liste.filter(n => !this.estLue(n)); },
+
+  demarrer() {
+    if (!Nuage.actif) return;
+    $("#cloche").hidden = false;
+    $("#cloche").addEventListener("click", e => { e.stopPropagation(); this.basculer(); });
+    $("#panneau-notifs").addEventListener("click", e => this.clic(e));
+    document.addEventListener("click", e => { if (this.ouvert && !e.target.closest("#panneau-notifs, #cloche")) this.fermer(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && this.ouvert) { this.fermer(); $("#cloche").focus(); } });
+    window.addEventListener("hashchange", () => { if (this.ouvert) this.fermer(); });
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* sans service worker : pas de push, la cloche fonctionne quand même */ });
+      navigator.serviceWorker.addEventListener("message", e => {
+        const m = e.data || {};
+        if (m.type === "notification-recue") this.charger();
+        if (m.type === "ouvrir-notification") { if (m.id) this.marquer([m.id]); location.hash = m.lien || "#accueil"; }
+      });
+    }
+    // Ouverture depuis une notification push (application fermée) : ?notif=<id>
+    try {
+      const u = new URL(location.href), id = u.searchParams.get("notif");
+      if (id) { this.aMarquer = id; u.searchParams.delete("notif"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+    } catch (e) { /* rien */ }
+    setTimeout(() => this.charger(), 1200);
+    setInterval(() => { if (document.visibilityState !== "hidden") this.charger(); }, 60000);
+    window.addEventListener("focus", () => { if (Date.now() - this.dernier > 15000) this.charger(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - this.dernier > 15000) this.charger(); });
+    this.majPush();
+  },
+  async charger() {
+    if (!this.dispo()) { this.etat = "session"; this.liste = []; this.majCloche(); return; }
+    if (this.chargement) return this.chargement;
+    this.chargement = (async () => {
+      try {
+        await this.envoyerAttente();
+        const r = await Nuage.requete("/rest/v1/atelier_notifications?select=id,type,titre,corps,lien,cree_le,lu_par&order=cree_le.desc&limit=60");
+        this.liste = Array.isArray(r) ? r : []; this.etat = "ok"; this.message = "";
+        if (this.aMarquer) { const id = this.aMarquer; this.aMarquer = null; this.marquer([id]); }
+      } catch (e) {
+        this.etat = e.session ? "session" : e.reseau ? "horsligne" : (e.statut === 404 || e.code === "42P01" || e.code === "PGRST205") ? "table" : "erreur";
+        this.message = e.message || "";
+      } finally { this.dernier = Date.now(); this.chargement = null; }
+      this.majCloche();
+      if (this.ouvert) this.rendre();
+    })();
+    return this.chargement;
+  },
+  majCloche() {
+    const n = this.nonLues().length, b = $("#badge-cloche"), c = $("#cloche");
+    if (!b) return;
+    b.textContent = n > 9 ? "9+" : String(n); b.hidden = !n;
+    c.setAttribute("aria-label", n ? `Notifications : ${n} non lue${n > 1 ? "s" : ""}` : "Notifications");
+    c.classList.toggle("a-lire", n > 0);
+    try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) { /* pastille sur l’icône : facultative */ }
+  },
+
+  /* --- Création (automatisations, test) : envoyée au serveur, gardée en attente sans réseau --- */
+  creer(n) {
+    if (!Nuage.actif) return;
+    const x = { type: n.type, titre: String(n.titre).slice(0, 140), corps: String(n.corps || "").slice(0, 300), lien: n.lien || "", cle: n.cle || null };
+    let file = []; try { file = JSON.parse(localStorage.getItem(CLE_NOTIFS_ATTENTE)) || []; } catch (e) { file = []; }
+    file.push(x);
+    try { localStorage.setItem(CLE_NOTIFS_ATTENTE, JSON.stringify(file.slice(-50))); } catch (e) { /* tant pis : rien d’autre n’est en jeu */ }
+    setTimeout(() => this.charger(), 300);
+  },
+  async envoyerAttente() {
+    let file = []; try { file = JSON.parse(localStorage.getItem(CLE_NOTIFS_ATTENTE)) || []; } catch (e) { file = []; }
+    while (file.length) {
+      const x = file[0];
+      try {
+        await Nuage.requete("/rest/v1/atelier_notifications" + (x.cle ? "?on_conflict=cle" : ""),
+          { method: "POST", headers: { Prefer: "return=minimal" + (x.cle ? ",resolution=ignore-duplicates" : "") }, body: x });
+      } catch (e) {
+        // sans réseau, sans session ou sans table : on garde la file et on réessaiera ; autre refus : on abandonne celle-ci
+        if (e.reseau || e.session || e.statut === 404 || e.code === "PGRST205" || e.code === "42P01") throw e;
+      }
+      file.shift();
+      try { localStorage.setItem(CLE_NOTIFS_ATTENTE, JSON.stringify(file)); } catch (e) { /* rien */ }
+    }
+  },
+  async marquer(ids) {
+    const u = this.uid(); if (!u || !ids.length) return;
+    this.liste.forEach(n => { if (ids.includes(n.id) && !this.estLue(n)) n.lu_par = [...(n.lu_par || []), u]; });
+    this.majCloche(); if (this.ouvert) this.rendre();
+    try { await Nuage.requete("/rest/v1/rpc/atelier_marquer_lues", { method: "POST", body: { ids } }); }
+    catch (e) { /* sera de nouveau « non lue » au prochain chargement si l’envoi a échoué */ }
+  },
+
+  /* --- Panneau --- */
+  basculer() { if (this.ouvert) this.fermer(); else this.ouvrir(); },
+  ouvrir() {
+    this.ouvert = true; this.rendre();
+    const p = $("#panneau-notifs"); p.hidden = false; $("#cloche").setAttribute("aria-expanded", "true");
+    setTimeout(() => { const f = p.querySelector("button, a"); if (f) f.focus(); }, 30);
+    this.charger(); this.majPush();
+  },
+  fermer() { this.ouvert = false; $("#panneau-notifs").hidden = true; $("#cloche").setAttribute("aria-expanded", "false"); },
+  quand(iso) {
+    const d = new Date(iso), s = (Date.now() - d) / 1000;
+    if (isNaN(d)) return "";
+    if (s < 60) return "à l’instant";
+    if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+    const h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    const j = new Date(); j.setHours(0, 0, 0, 0);
+    if (d >= j) return `aujourd’hui à ${h}`;
+    j.setDate(j.getDate() - 1);
+    if (d >= j) return `hier à ${h}`;
+    return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ` à ${h}`;
+  },
+  rendre() {
+    const p = $("#panneau-notifs"); if (!p) return;
+    const nl = this.nonLues().length;
+    const tete = `<div class="pn-tete"><h2>Notifications</h2>${nl ? `<button type="button" class="lien-btn" data-notif="tout">Tout marquer comme lu</button>` : ""}</div>`;
+    let corps;
+    if (!this.dispo()) corps = `<p class="pn-vide">Connectez-vous pour voir vos notifications.</p>`;
+    else if (this.etat === "table") corps = `<p class="pn-vide">Les notifications ne sont pas encore installées sur le serveur : lancez une fois le script « supabase-notifications.sql » dans Supabase.</p>`;
+    else if (!this.liste.length) corps = `<p class="pn-vide">${this.etat === "horsligne" ? "Pas de connexion : les notifications s’afficheront au retour du réseau." : this.etat === "erreur" ? "Les notifications n’ont pas pu être chargées." : "Aucune notification pour l’instant."}</p>`;
+    else corps = `<ul class="pn-liste">${this.liste.map(n => {
+      const lue = this.estLue(n);
+      return `<li><button type="button" class="pn-item${lue ? "" : " non-lue"}" data-notif="${echapper(n.id)}">
+        <span class="pn-ic t-${echapper(n.type)}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONES_NOTIF[n.type] || ICONE_CLOCHE}</svg></span>
+        <span class="pn-txt"><b>${echapper(n.titre)}</b>${n.corps ? `<span>${echapper(n.corps)}</span>` : ""}<small>${this.quand(n.cree_le)}${lue ? "" : ' · <span class="pn-nl">non lue</span>'}</small></span></button></li>`;
+    }).join("")}</ul>`;
+    p.innerHTML = tete + corps + `<div class="pn-push" id="pn-push">${this.blocPush()}</div>`;
+  },
+  async clic(e) {
+    const b = e.target.closest("[data-notif], [data-push]"); if (!b) return;
+    if (b.dataset.push) { this.actionPush(b.dataset.push); return; }
+    const id = b.dataset.notif;
+    if (id === "tout") { this.marquer(this.nonLues().map(n => n.id)); return; }
+    const n = this.liste.find(x => x.id === id); if (!n) return;
+    this.marquer([id]); this.fermer();
+    if (n.lien) { if (location.hash === n.lien) App.afficher(); else location.hash = n.lien; }
+  },
+
+  /* --- Push sur cet appareil --- */
+  estIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); },
+  installee() { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; },
+  async majPush() {
+    let e;
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) e = this.estIOS() && !this.installee() ? "ios" : "non";
+    else if (Notification.permission === "denied") e = "bloque";
+    else {
+      try { const r = await navigator.serviceWorker.getRegistration(); const s = r && await r.pushManager.getSubscription(); e = s ? "actif" : "inactif"; }
+      catch (x) { e = "inactif"; }
+    }
+    this.pushEtat = e;
+    const z = $("#pn-push"); if (z) z.innerHTML = this.blocPush();
+    return e;
+  },
+  blocPush() {
+    if (!this.dispo()) return "";
+    const e = this.pushEtat;
+    if (e === "ios") return `<p><b>Notifications sur iPhone</b>Ajoutez d’abord Atelier à l’écran d’accueil (Partager › Sur l’écran d’accueil), puis ouvrez-le depuis son icône : vous pourrez alors activer les notifications.</p>`;
+    if (e === "non") return `<p><b>Notifications push</b>Ce navigateur ne peut pas recevoir de notifications push. La cloche continue d’afficher les nouveautés.</p>`;
+    if (e === "bloque") return `<p><b>Notifications bloquées</b>Elles ont été refusées pour Atelier. Autorisez-les dans les réglages${this.estIOS() ? " de l’iPhone (Réglages › Notifications › Atelier)" : " du navigateur (icône à gauche de l’adresse)"}, puis revenez ici.</p>`;
+    if (e === "actif") return `<p><b>Notifications activées sur cet appareil</b>Vous serez prévenue des nouvelles demandes, des échéances dépassées et des automatisations dont la cloche est activée.</p>
+      <div class="pn-actions"><button type="button" class="btn sec petit" data-push="tester"${this.occupe ? " disabled" : ""}>Envoyer un test</button><button type="button" class="btn sec petit" data-push="desactiver"${this.occupe ? " disabled" : ""}>Désactiver ici</button></div>`;
+    return `<p><b>Notifications push</b>Recevez une alerte sur cet appareil, même quand Atelier est fermé.</p>
+      <div class="pn-actions"><button type="button" class="btn petit" data-push="activer"${this.occupe ? " disabled" : ""}>Activer sur cet appareil</button></div>`;
+  },
+  async actionPush(a) {
+    if (this.occupe) return;
+    this.occupe = true; const z = $("#pn-push"); if (z) z.innerHTML = this.blocPush();
+    try {
+      if (a === "activer") await this.activer();
+      else if (a === "desactiver") await this.desactiver();
+      else if (a === "tester") {
+        this.creer({ type: "test", titre: "Notification de test", corps: "Les notifications fonctionnent sur cet appareil.", lien: "#accueil" });
+        toast("Test envoyé : la notification devrait arriver dans quelques secondes.");
+      }
+    } catch (e) {
+      toast(e.message === "refus" ? "Notifications non autorisées sur cet appareil." : e.reseau ? "Pas de connexion : réessayez plus tard." : "Activation impossible : " + (e.message || "erreur inconnue"), "err");
+    } finally { this.occupe = false; await this.majPush(); }
+  },
+  cle(b64) {
+    const p = "=".repeat((4 - b64.length % 4) % 4), s = atob((b64 + p).replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from(s, c => c.charCodeAt(0));
+  },
+  appareil() {
+    const u = navigator.userAgent;
+    return (/iphone/i.test(u) ? "iPhone" : /ipad/i.test(u) ? "iPad" : /android/i.test(u) ? "Android" : /windows/i.test(u) ? "PC Windows" : /mac/i.test(u) ? "Mac" : "Appareil")
+      + (this.installee() ? " (application)" : " (navigateur)");
+  },
+  async activer() {
+    const perm = await Notification.requestPermission();  // doit suivre directement le clic
+    if (perm !== "granted") throw new Error("refus");
+    const reg = await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    let s = await reg.pushManager.getSubscription();
+    if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: this.cle(VAPID_PUBLIQUE) });
+    await Nuage.requete("/rest/v1/atelier_push?on_conflict=endpoint", { method: "POST", headers: { Prefer: "return=minimal,resolution=merge-duplicates" },
+      body: { endpoint: s.endpoint, abonnement: s.toJSON(), appareil: this.appareil() } });
+    Journal.noter("donnees", "donnees", "Notifications push activées sur cet appareil", { details: this.appareil() });
+    toast("Notifications activées sur cet appareil.");
+  },
+  async desactiver() {
+    const reg = await navigator.serviceWorker.getRegistration(); const s = reg && await reg.pushManager.getSubscription();
+    if (s) {
+      try { await Nuage.requete(`/rest/v1/atelier_push?endpoint=eq.${encodeURIComponent(s.endpoint)}`, { method: "DELETE" }); } catch (e) { if (e.reseau) throw e; }
+      await s.unsubscribe();
+    }
+    Journal.noter("donnees", "donnees", "Notifications push désactivées sur cet appareil", { details: this.appareil() });
+    toast("Notifications désactivées sur cet appareil.");
+  }
+};
+
 const ROUTES = [
-  { id: "accueil", libelle: "Tableau de bord", court: "Accueil" },
+  { id: "accueil", libelle: "Tableau de bord", court: "Accueil", mobile: true },
   { id: "leads", libelle: "Leads" },
   { id: "contacts", libelle: "Contacts" },
-  { id: "dossiers", libelle: "Événements", court: "Séances" },  // l’identifiant « dossiers » est conservé (liens et données existants)
-  { id: "taches", libelle: "Tâches" },
-  { id: "calendrier", libelle: "Calendrier", court: "Agenda" },
+  { id: "dossiers", libelle: "Événements", mobile: true },  // l’identifiant « dossiers » est conservé (liens et données existants)
+  { id: "taches", libelle: "Tâches", mobile: true },
+  { id: "calendrier", libelle: "Calendrier", mobile: true },
   { id: "statistiques", libelle: "Statistiques", court: "Stats" },
   { id: "parametres", libelle: "Paramétrage", court: "Réglages" }
 ];
@@ -3733,7 +4036,17 @@ const ROUTES = [
 const App = {
   init() {
     $("#menu").innerHTML = ROUTES.map(r => `
-      <li><a href="#${r.id}" data-r="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[r.id]}</svg>${r.court ? `<span class="lib">${r.libelle}</span><span class="lib-court">${r.court}</span>` : r.libelle}${r.id === "leads" ? '<span class="badge-n" id="badge-leads" hidden></span>' : ""}</a></li>`).join("");
+      <li${r.mobile ? "" : ' class="hors-mobile"'}><a href="#${r.id}" data-r="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[r.id]}</svg>${r.court ? `<span class="lib">${r.libelle}</span><span class="lib-court">${r.court}</span>` : r.libelle}${r.id === "leads" ? '<span class="badge-n" id="badge-leads" hidden></span>' : ""}</a></li>`).join("");
+    /* Mobile : 4 rubriques + « Plus » qui ouvre les autres */
+    $("#menu").insertAdjacentHTML("beforeend", `<li class="li-plus"><button type="button" id="btn-plus" aria-expanded="false" aria-controls="feuille-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lib-court">Plus</span><span class="badge-n" id="badge-plus" hidden></span></button></li>`);
+    $("#feuille-plus").innerHTML = `<div class="fp-fond" data-fermer-plus></div><div class="fp-carte" role="dialog" aria-label="Autres rubriques"><ul>${ROUTES.filter(r => !r.mobile).map(r => `
+      <li><a href="#${r.id}" data-r="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[r.id]}</svg><span>${r.libelle}</span>${r.id === "leads" ? '<span class="badge-n" id="badge-leads-plus" hidden></span>' : ""}</a></li>`).join("")}</ul></div>`;
+    const feuille = $("#feuille-plus"), bPlus = $("#btn-plus");
+    const fermerPlus = () => { feuille.hidden = true; bPlus.setAttribute("aria-expanded", "false"); };
+    bPlus.addEventListener("click", () => { const o = feuille.hidden; feuille.hidden = !o; bPlus.setAttribute("aria-expanded", String(o)); if (o) { const a = feuille.querySelector("a"); if (a) a.focus(); } });
+    feuille.addEventListener("click", e => { if (e.target.closest("[data-fermer-plus], a")) fermerPlus(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !feuille.hidden) { fermerPlus(); bPlus.focus(); } });
+    window.addEventListener("hashchange", fermerPlus);
     if (!location.hash) history.replaceState(null, "", "#accueil");
     let tRedim; window.addEventListener("resize", () => { clearTimeout(tRedim); tRedim = setTimeout(() => { if (location.hash.startsWith("#statistiques")) Stats.dessiner(); }, 150); });
     $("#portrait").src = PHOTOS.profil;
@@ -3760,6 +4073,7 @@ const App = {
     this.afficher();
     Nuage.demarrer();
     Leads.demarrer();
+    Notifs.demarrer();
   },
   /* Un seul jeu d’écouteurs sur la zone principale (délégation d’événements) */
   lier() {
@@ -3833,6 +4147,7 @@ const App = {
       else if (act === "telecharger-brut-t") StockageTaches.telechargerBrut();
       else if (act === "reinitialiser-t") Taches.reinitialiser();
       else if (act === "supprimer-regle") Reglages.supprimer(b.dataset.id);
+      else if (act === "notif-regle") Reglages.basculerNotif(b.dataset.id);
       else if (act === "regles-defaut") Reglages.retablir();
       else if (act === "telecharger-brut-p") Parametres.telechargerBrut();
       else if (act === "reinitialiser-p") Reglages.reinitialiser();
@@ -3909,9 +4224,10 @@ const App = {
     const bulle = $("#bulle-stat"); if (bulle) bulle.hidden = true;
     if (id === "statistiques") Stats.dessiner();  // les graphiques ont besoin de la largeur réelle
     if (garder) { vue.scrollTop = y; window.scrollTo(0, wy); } else { vue.scrollTop = 0; window.scrollTo(0, 0); }
-    document.querySelectorAll("#menu a").forEach(l => {
+    document.querySelectorAll("#menu a, #feuille-plus a").forEach(l => {
       if (l.dataset.r === id) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current");
     });
+    { const b = $("#btn-plus"); if (b) b.classList.toggle("actif", !ROUTES.find(r => r.id === id).mobile); }
     document.title = ROUTES.find(r => r.id === id).libelle + " — Atelier";
   }
 };
